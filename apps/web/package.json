@@ -8,12 +8,16 @@
     "start": "next start -p 3000"
   },
   "dependencies": {
-    "next": "16.2.12",
+    "next": "16.4.6",
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "server-only": "0.0.1",
+    "write-excel-file": "4.1.1"
   },
   "devDependencies": {
+    "@types/node": "20.19.25",
     "@types/react": "19.2.18",
-    "@types/react-dom": "19.2.3"
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
   }
 }

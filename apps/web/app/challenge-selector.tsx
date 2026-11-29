@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { trackPackage } from './analytics-tracker'
 
 export type PublicPlan = {
   slug: string
@@ -69,6 +70,27 @@ export default function ChallengeSelector({
   const plan =
     stepPlans.find((item) => Number(item.account_size) === size) || stepPlans[0]
 
+  useEffect(() => {
+    const catalog = document.querySelector('[data-analytics-catalog]')
+    if (!plan || !catalog || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        trackPackage(plan.slug)
+        observer.disconnect()
+      }
+    }, { threshold: 0.3 })
+    observer.observe(catalog)
+    const observeAgain = () => {
+      observer.disconnect()
+      observer.observe(catalog)
+    }
+    window.addEventListener('takeprop-analytics-consent-change', observeAgain)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('takeprop-analytics-consent-change', observeAgain)
+    }
+  }, [plan])
+
   if (!plan) {
     return (
       <div className="planUnavailable">
@@ -95,7 +117,7 @@ export default function ChallengeSelector({
           </p>
         </div>
 
-        <div className="catalogPrice">
+        <div className="catalogPrice" data-analytics-catalog>
           <small>ONE-TIME FEE</small>
           {plan.compare_at_price &&
           Number(plan.compare_at_price) > Number(plan.price) ? (
