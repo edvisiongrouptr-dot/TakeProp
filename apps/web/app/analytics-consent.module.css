@@ -1,0 +1,7 @@
+.banner { position: fixed; z-index: 1000; inset: auto 1rem 1rem; margin-inline: auto; max-width: 48rem; display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; padding: 1rem; border: 1px solid #34425b; border-radius: .85rem; color: #f2f6fc; background: #111a2a; box-shadow: 0 10px 35px #0008; }
+.banner div { flex: 1 1 16rem; }
+.banner p { margin: .25rem 0 0; }
+.banner a, .preferences { color: #91d5ff; text-decoration: underline; }
+.banner button { background: #1b2b42; color: white; border: 1px solid #546786; border-radius: .5rem; padding: .55rem .8rem; cursor: pointer; }
+.banner button:last-child { background: #285be2; }
+.preferences { background: transparent; border: 0; padding: 0; cursor: pointer; }

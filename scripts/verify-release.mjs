@@ -14,7 +14,7 @@ for(const file of required)try{await access(file)}catch{failures.push(`Missing $
 const env=await readFile('.env.example','utf8')
 const webPackage=JSON.parse(await readFile('apps/web/package.json','utf8'))
 const rootPackage=JSON.parse(await readFile('package.json','utf8'))
-if(!String(webPackage.dependencies?.next||'').startsWith('16.2.'))failures.push('Next.js must remain on the reviewed 16.2 LTS line')
+if(webPackage.dependencies?.next!=='16.4.6')failures.push('Next.js must use the reviewed security release 16.4.6')
 if(!String(rootPackage.scripts?.['verify:all']||'').includes('verify:operations'))failures.push('Combined release verification gate is missing')
 const workflow=await readFile('.github/workflows/ci.yml','utf8')
 if(!workflow.includes('pnpm install --frozen-lockfile')||!workflow.includes('pnpm verify:all'))failures.push('CI must enforce the frozen-lockfile release gate')
